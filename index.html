@@ -1,0 +1,1849 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 爬虫索引标签 -->
+    <meta name="robots" content="index,follow">
+    <meta name="bingbot" content="index,follow">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <script type="text/javascript" src="https://io.1130.hk/888.js"></script>
+    <title>www.91衣_精选热帖收藏|怀旧经典回忆</title>
+    <meta name="description" content="www.91衣是全网最全的天涯经典内容收录平台，精选情感故事、职场博弈、悬疑推理、历史解密等类别高人气神贴，原汁原味呈现BBS时代独特魅力。从帖子背景到网友神回复逐一收录，带你重温中文互联网的黄金岁月。立即访问，撷取属于你的天涯记忆。">
+    <meta name="keywords" content="www.91衣,天涯经典神贴,天涯热帖精选,天涯社区神文,天涯论坛热帖,天涯神贴大全,天涯名帖收藏,天涯论坛经典">
+    <style>
+        /* ========== CSS变量 ========== */
+        :root {
+            --primary: #C96B34;
+            --primary-light: #E8A87C;
+            --primary-dark: #A8542A;
+            --secondary: #1D3557;
+            --secondary-light: #2D4A77;
+            --bg: #F4F1EA;
+            --bg-nav: rgba(29, 53, 87, 0.95);
+            --card-bg: rgba(255, 255, 255, 0.88);
+            --card-dark: rgba(29, 53, 87, 0.82);
+            --text-primary: #2C3E50;
+            --text-secondary: #7F8C8D;
+            --text-light: #A5B1C2;
+            --border-radius: 24px;
+            --border-radius-pill: 70px;
+            --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 24px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.12);
+            --transition: all 0.35s ease;
+            --font-size-base: 17px;
+            --line-height-base: 1.9;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: var(--bg);
+            color: var(--text-primary);
+            font-size: var(--font-size-base);
+            line-height: var(--line-height-base);
+            overflow-x: hidden;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        ul {
+            list-style: none;
+        }
+        img {
+            max-width: 100%;
+            display: block;
+        }
+        /* ========== 导航栏 ========== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--bg-nav);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.15);
+        }
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+            padding: 0 24px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            height: 42px;
+            flex-shrink: 0;
+        }
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .logo-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: #fff;
+        }
+        .logo-text {
+            color: #fff;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 14px;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+        .nav-links a:hover {
+            color: #fff;
+        }
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-light);
+            transition: var(--transition);
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+        }
+        /* ========== Banner ========== */
+        .banner {
+            position: relative;
+            min-height: 600px;
+            height: 65vh;
+            background: linear-gradient(135deg, #F4E8DD 0%, #EED5C0 50%, #FDF6EF 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 24px 0;
+            overflow: hidden;
+        }
+        #banner-particle {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        .banner::before,
+        .banner::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.5;
+            z-index: 0;
+        }
+        .banner::before {
+            width: 400px;
+            height: 400px;
+            background: rgba(201, 107, 52, 0.25);
+            top: -100px;
+            left: 10%;
+            animation: floatBlob 8s ease-in-out infinite;
+        }
+        .banner::after {
+            width: 300px;
+            height: 300px;
+            background: rgba(29, 53, 87, 0.2);
+            bottom: -50px;
+            right: 15%;
+            animation: floatBlob 10s ease-in-out infinite alternate;
+        }
+        @keyframes floatBlob {
+            0%,
+            100% {
+                transform: translateY(0) scale(1);
+            }
+            50% {
+                transform: translateY(-30px) scale(1.05);
+            }
+        }
+        .banner-container {
+            position: relative;
+            z-index: 3;
+            max-width: 1200px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        .banner-left {
+            flex: 1 1 480px;
+            max-width: 560px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 16px;
+        }
+        .float-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 50px;
+            padding: 8px 20px;
+            font-size: 14px;
+            color: var(--primary-dark);
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        }
+        .float-tag .arrow {
+            font-size: 16px;
+            transition: transform 0.3s;
+        }
+        .float-tag:hover .arrow {
+            transform: translateX(4px);
+        }
+        .banner-left h1 {
+            font-size: clamp(30px, 4vw, 46px);
+            font-weight: 800;
+            color: var(--secondary);
+            line-height: 1.2;
+            letter-spacing: 1px;
+        }
+        .banner-desc {
+            color: rgba(44, 62, 80, 0.7);
+            font-size: 16px;
+            line-height: 1.8;
+            max-width: 460px;
+        }
+        .banner-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 4px;
+        }
+        .banner-tags .tag-pill {
+            background: rgba(255, 255, 255, 0.75);
+            border: 1px solid rgba(201, 107, 52, 0.25);
+            border-radius: 50px;
+            padding: 6px 18px;
+            font-size: 14px;
+            color: var(--primary-dark);
+            font-weight: 500;
+            backdrop-filter: blur(4px);
+        }
+        .banner-buttons {
+            display: flex;
+            gap: 16px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 36px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 16px rgba(201, 107, 52, 0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            background: var(--primary-dark);
+            box-shadow: 0 8px 24px rgba(201, 107, 52, 0.4);
+        }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--secondary);
+            border: 1px solid rgba(29, 53, 87, 0.15);
+            border-radius: 50px;
+            padding: 12px 36px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        }
+        .banner-right {
+            flex: 1 1 420px;
+            max-width: 520px;
+            display: flex;
+            justify-content: center;
+        }
+        .window-pc {
+            background: #1a1a2e;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+            width: 100%;
+            max-width: 480px;
+            overflow: hidden;
+        }
+        .window-status-bar {
+            background: rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .window-status-bar .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .dot-red {
+            background: #ff5f57;
+        }
+        .dot-yellow {
+            background: #febc2e;
+        }
+        .dot-green {
+            background: #28c840;
+        }
+        .window-title {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 12px;
+            margin-left: 12px;
+            letter-spacing: 0.5px;
+        }
+        .window-body {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 24px;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .window-left {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            flex: 0 0 auto;
+        }
+        .app-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--primary), #e8926a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+        }
+        .window-left span {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .window-center {
+            flex: 0 0 auto;
+        }
+        .ring-meter {
+            width: 120px;
+        }
+        .ring-meter circle {
+            transition: stroke-dashoffset 1s ease;
+        }
+        .window-right {
+            flex: 0 0 auto;
+        }
+        .window-right ul {
+            list-style: none;
+        }
+        .window-right li {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 12px;
+            padding: 4px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .window-right li b {
+            color: #fff;
+            font-weight: 600;
+        }
+        @media (max-width: 900px) {
+            .banner {
+                height: auto;
+                padding: 100px 24px 60px;
+            }
+            .banner-container {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .banner-left {
+                align-items: center;
+                max-width: 100%;
+            }
+            .banner-buttons {
+                justify-content: center;
+            }
+            .banner-right {
+                margin-top: 32px;
+                width: 100%;
+            }
+        }
+        /* ========== 通用模块标题 ========== */
+        .section-head {
+            text-align: center;
+            margin-bottom: 48px;
+            padding-top: 80px;
+        }
+        .section-head h2 {
+            font-size: clamp(28px, 3vw, 36px);
+            font-weight: 800;
+            color: var(--secondary);
+            letter-spacing: 1px;
+            line-height: 1.3;
+        }
+        .section-head .subtitle {
+            color: var(--text-secondary);
+            font-size: 15px;
+            margin-top: 12px;
+        }
+        .divider-short {
+            width: 48px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 4px;
+            margin: 16px auto 0;
+        }
+        /* ========== 核心优势 ========== */
+        #section-advantage {
+            padding: 60px 24px 80px;
+            position: relative;
+            background: var(--bg);
+        }
+        #section-advantage .particle-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .advantage-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        .advantage-card {
+            background: var(--card-dark);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: var(--border-radius-pill);
+            padding: 40px 36px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+        .advantage-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        .advantage-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 26px;
+        }
+        .advantage-card h3 {
+            color: #fff;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .advantage-card p {
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+        @media (max-width: 992px) {
+            .advantage-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 600px) {
+            .advantage-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* ========== 精选视频 ========== */
+        #section-video {
+            padding: 60px 24px 80px;
+            background: #f9f7f4;
+        }
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .video-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+        }
+        .video-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(201, 107, 52, 0.3);
+        }
+        .video-thumbnail {
+            position: relative;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .thumb-tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            backdrop-filter: blur(4px);
+            z-index: 2;
+        }
+        .play-btn {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 18px;
+            transition: var(--transition);
+            z-index: 2;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+        }
+        .play-btn:hover {
+            transform: scale(1.1);
+        }
+        .video-duration {
+            position: absolute;
+            right: 12px;
+            bottom: 12px;
+            background: rgba(0, 0, 0, 0.65);
+            color: #fff;
+            font-size: 12px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            z-index: 2;
+        }
+        .video-info {
+            padding: 20px;
+        }
+        .video-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 8px;
+        }
+        .video-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 14px;
+        }
+        .video-meta {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+        .video-meta span {
+            font-size: 13px;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .video-meta i {
+            font-style: normal;
+        }
+        .video-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .video-tags .tag {
+            background: #f0f0f0;
+            color: var(--text-secondary);
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+        .video-tags .tag-video {
+            background: var(--primary);
+            color: #fff;
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+        @media (max-width: 992px) {
+            .video-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 600px) {
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* ========== 相关资讯 ========== */
+        #section-news {
+            padding: 60px 24px 80px;
+            background: #f4f1ea;
+        }
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            max-width: 1200px;
+            margin: 0 auto;
+            grid-auto-rows: 1fr;
+        }
+        .news-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            min-height: 260px;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+        }
+        .news-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(201, 107, 52, 0.25);
+        }
+        .news-date {
+            color: var(--primary-dark);
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+        .news-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--secondary);
+            line-height: 1.4;
+            margin-bottom: 10px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .news-excerpt {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            flex: 1;
+        }
+        .news-link {
+            margin-top: auto;
+            padding-top: 16px;
+            font-size: 14px;
+            color: var(--primary-dark);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        .news-link:hover {
+            color: var(--primary);
+            transform: translateX(4px);
+        }
+        @media (max-width: 992px) {
+            .news-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 600px) {
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* ========== FAQ ========== */
+        #section-faq {
+            padding: 60px 24px 80px;
+            background: #f9f7f4;
+        }
+        .faq-list {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .faq-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        .faq-card:hover {
+            box-shadow: var(--shadow-md);
+            border-color: rgba(201, 107, 52, 0.2);
+        }
+        .faq-question {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 20px 24px;
+            cursor: pointer;
+            user-select: none;
+        }
+        .faq-question i {
+            color: var(--primary);
+            font-size: 18px;
+            width: 24px;
+            text-align: center;
+        }
+        .faq-question h3 {
+            flex: 1;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+        .faq-toggle {
+            color: var(--text-light);
+            font-size: 14px;
+            transition: var(--transition);
+        }
+        .faq-card.active .faq-toggle {
+            transform: rotate(180deg);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            padding: 0 24px;
+        }
+        .faq-card.active .faq-answer {
+            max-height: 1000px;
+            padding: 0 24px 20px;
+        }
+        .faq-answer ul {
+            padding-left: 20px;
+        }
+        .faq-answer li {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 6px;
+            list-style: disc;
+        }
+        .faq-answer li::marker {
+            color: var(--primary);
+        }
+        /* ========== 评论模块 ========== */
+        #section-comment {
+            padding: 60px 24px 80px;
+            background: var(--bg);
+        }
+        .comment-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 40px;
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 32px;
+            box-shadow: var(--shadow-sm);
+        }
+        .comment-form-wrap {
+            flex: 0 0 360px;
+        }
+        .comment-form {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+        }
+        .comment-form input,
+        .comment-form textarea {
+            width: 100%;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-size: 14px;
+            font-family: inherit;
+            background: #faf9f7;
+            transition: var(--transition);
+            resize: vertical;
+        }
+        .comment-form input:focus,
+        .comment-form textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(201, 107, 52, 0.1);
+            background: #fff;
+        }
+        .comment-form textarea {
+            min-height: 100px;
+        }
+        .comment-submit {
+            align-self: flex-start;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            padding: 10px 24px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+        .comment-submit:hover {
+            background: var(--primary-dark);
+        }
+        .comment-list {
+            flex: 1;
+            max-height: 600px;
+            overflow-y: auto;
+            padding-right: 8px;
+        }
+        .comment-list::-webkit-scrollbar {
+            width: 6px;
+        }
+        .comment-list::-webkit-scrollbar-thumb {
+            background: rgba(0, 0, 0, 0.15);
+            border-radius: 10px;
+        }
+        .comment-item {
+            background: #faf9f7;
+            border-radius: var(--border-radius);
+            padding: 18px;
+            margin-bottom: 14px;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            transition: var(--transition);
+        }
+        .comment-item:hover {
+            background: #fff;
+            box-shadow: var(--shadow-sm);
+        }
+        .comment-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+        .comment-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .comment-user {
+            flex: 1;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+        .comment-time {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+        .comment-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+            padding: 2px 10px;
+            border-radius: 20px;
+            background: rgba(201, 107, 52, 0.1);
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+        }
+        .comment-body {
+            font-size: 14px;
+            color: var(--text-primary);
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+        .comment-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .comment-action {
+            font-size: 13px;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+            background: none;
+            border: none;
+        }
+        .comment-action:hover {
+            color: var(--primary);
+        }
+        .comment-more-tip {
+            text-align: center;
+            padding: 20px 0 0;
+            color: var(--text-light);
+            font-size: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+        .comment-more-tip i {
+            animation: bounceDown 2s infinite;
+        }
+        @keyframes bounceDown {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(6px);
+            }
+        }
+        @media (max-width: 900px) {
+            .comment-container {
+                flex-direction: column;
+            }
+            .comment-form-wrap {
+                flex: 1 1 auto;
+                width: 100%;
+            }
+            .comment-list {
+                max-height: 500px;
+                padding-right: 0;
+            }
+        }
+        /* ========== 页脚 ========== */
+        .site-footer {
+            background: var(--secondary);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 32px 24px;
+            text-align: center;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+        .site-footer .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .site-footer a {
+            color: var(--primary-light);
+        }
+        .site-footer .copyright {
+            margin-top: 8px;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 13px;
+        }
+        /* ========== 淡入动画 ========== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* ========== 通用按钮reset ========== */
+        button {
+            font-family: inherit;
+        }
+    </style>
+</head>
+<body>
+    <!-- ==================== 导航栏 ==================== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-inner">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13v4H7v2h4v4h2v-4h4v-2h-4V7h-2z"/>
+                    </svg>
+                </div>
+                <span class="logo-text">天涯神贴</span>
+            </div>
+            <div class="nav-links">
+                <a href="#section-advantage">核心优势</a>
+                <a href="#section-video">精选视频</a>
+                <a href="#section-news">相关资讯</a>
+                <a href="#section-faq">常见问题</a>
+                <a href="#section-comment">留言互动</a>
+            </div>
+        </div>
+    </nav>
+    <!-- ==================== 首屏Banner ==================== -->
+    <section class="banner" id="banner">
+        <canvas id="banner-particle"></canvas>
+        <div class="banner-container">
+            <div class="banner-left">
+                <span class="float-tag">
+                    🌟 www.91衣推荐 <span class="arrow">→</span>
+                </span>
+                <h1>www.91衣</h1>
+                <p class="banner-desc">
+                    重拾中文互联网论坛时代的记忆宝藏<br>
+                    精选历代经典神贴，带你重温BBS黄金岁月
+                </p>
+                <div class="banner-tags">
+                    <span class="tag-pill">📜 经典神贴</span>
+                    <span class="tag-pill">💔 情感故事</span>
+                    <span class="tag-pill">💼 职场博弈</span>
+                    <span class="tag-pill">🔍 悬疑推理</span>
+                </div>
+                <div class="banner-buttons">
+                    <a href="#section-video" class="btn-primary">立即浏览</a>
+                    <a href="#section-advantage" class="btn-secondary">了解更多</a>
+                </div>
+            </div>
+            <div class="banner-right">
+                <div class="window-pc">
+                    <div class="window-status-bar">
+                        <span class="dot dot-red"></span>
+                        <span class="dot dot-yellow"></span>
+                        <span class="dot dot-green"></span>
+                        <span class="window-title">天涯神贴合集 - 数据面板</span>
+                    </div>
+                    <div class="window-body">
+                        <div class="window-left">
+                            <div class="app-icon">🌊</div>
+                            <span>天涯神贴</span>
+                        </div>
+                        <div class="window-center">
+                            <svg class="ring-meter" viewBox="0 0 120 120">
+                                <circle cx="60" cy="60" r="48" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="8"/>
+                                <circle cx="60" cy="60" r="48" fill="none" stroke="#E8A87C" stroke-width="8" stroke-dasharray="301.6" stroke-dashoffset="45" stroke-linecap="round"/>
+                                <text x="60" y="54" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">85%</text>
+                                <text x="60" y="72" text-anchor="middle" font-size="7" fill="rgba(255,255,255,0.6)">收藏热度</text>
+                            </svg>
+                        </div>
+                        <div class="window-right">
+                            <ul>
+                                <li>收录神贴 <b>10,000+</b></li>
+                                <li>今日新增 <b>36</b></li>
+                                <li>用户收藏 <b>20,000+</b></li>
+                                <li>好评率 <b>98%</b></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ==================== 核心优势模块 ==================== -->
+    <section id="section-advantage">
+        <div class="particle-layer" id="advantage-particle"></div>
+        <div class="section-head">
+            <h2>为什么选择天涯神贴合集？</h2>
+            <p class="subtitle">六大核心优势，唤醒你的论坛记忆</p>
+            <div class="divider-short"></div>
+        </div>
+        <div class="advantage-grid">
+            <div class="advantage-card">
+                <div class="advantage-icon">📚</div>
+                <h3>海量神贴库</h3>
+                <p>精选天涯十年经典热帖万篇，涵盖各版块精华内容，一站式饱览所有神帖。</p>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon">🗂️</div>
+                <h3>智能分类导航</h3>
+                <p>按情感、职场、悬疑、历史、灵异、搞笑等维度精细化分类，找帖不迷路。</p>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon">📜</div>
+                <h3>原味内容复刻</h3>
+                <p>完整保留原帖文字叙事风格与经典评论互动，原汁原味呈现天涯独有的语言魅力。</p>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon">⚡</div>
+                <h3>极速阅读体验</h3>
+                <p>页面加载秒开，沉浸式阅读排版舒适耐看，手机电脑全端同步适配。</p>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon">🔄</div>
+                <h3>实时内容更新</h3>
+                <p>定期补充新收录的经典神贴与热门话题复盘，内容库持续扩充永不过时。</p>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon">🌅</div>
+                <h3>怀旧氛围营造</h3>
+                <p>复古BBS风格设计，一键回到黄金年代，找回当年刷论坛的那份纯粹感动。</p>
+            </div>
+        </div>
+    </section>
+    <!-- ==================== 精选视频模块 ==================== -->
+    <section id="section-video">
+        <div class="section-head">
+            <h2>精选视频 <span style="color:var(--primary)">· 热门推荐</span></h2>
+            <p class="subtitle">用视频带你重温天涯经典神贴的魅力</p>
+            <div class="divider-short"></div>
+        </div>
+        <div class="video-grid">
+            <!-- 视频1 -->
+            <div class="video-card fade-in">
+                <div class="video-thumbnail" style="background: linear-gradient(135deg, #1D3557, #457B9D);">
+                    <span class="thumb-tag">🎬 盘点</span>
+                    <a href="#" class="play-btn">▶</a>
+                    <span class="video-duration">12:30</span>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">天涯神贴TOP10经典盘点</h3>
+                    <p class="video-desc">一口气看完天涯最火的十篇神贴，重温那些刷屏网络的时代记忆。</p>
+                    <div class="video-meta">
+                        <span>👁 12.4万</span>
+                        <span>👍 8,231</span>
+                    </div>
+                    <div class="video-tags">
+                        <span class="tag-video">热门</span>
+                        <span class="tag">神贴</span>
+                        <span class="tag">盘点</span>
+                    </div>
+                </div>
+            </div>
+            <!-- 视频2 -->
+            <div class="video-card fade-in">
+                <div class="video-thumbnail" style="background: linear-gradient(135deg, #C96B34, #E8A87C);">
+                    <span class="thumb-tag">📖 文化</span>
+                    <a href="#" class="play-btn">▶</a>
+                    <span class="video-duration">18:45</span>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">读懂天涯神贴的文化现象</h3>
+                    <p class="video-desc">从互联网BBS到自媒体时代，天涯神贴为何至今依然被人津津乐道？</p>
+                    <div class="video-meta">
+                        <span>👁 8.9万</span>
+                        <span>👍 5,460</span>
+                    </div>
+                    <div class="video-tags">
+                        <span class="tag-video">深度</span>
+                        <span class="tag">文化</span>
+                    </div>
+                </div>
+            </div>
+            <!-- 视频3 -->
+            <div class="video-card fade-in">
+                <div class="video-thumbnail" style="background: linear-gradient(135deg, #2A9D8F, #2D4A77);">
+                    <span class="thumb-tag">🎙️ 朗读</span>
+                    <a href="#" class="play-btn">▶</a>
+                    <span class="video-duration">25:10</span>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">经典神贴朗读：我要回到1997年</h3>
+                    <p class="video-desc">当穿越神贴遇上深情朗读，听哭无数网友的青春回忆。</p>
+                    <div class="video-meta">
+                        <span>👁 15.6万</span>
+                        <span>👍 10,204</span>
+                    </div>
+                    <div class="video-tags">
+                        <span class="tag-video">情怀</span>
+                        <span class="tag">朗读</span>
+                        <span class="tag">经典</span>
+                    </div>
+                </div>
+            </div>
+            <!-- 视频4 -->
+            <div class="video-card fade-in">
+                <div class="video-thumbnail" style="background: linear-gradient(135deg, #6D597A, #1D3557);">
+                    <span class="thumb-tag">📉 历史</span>
+                    <a href="#" class="play-btn">▶</a>
+                    <span class="video-duration">15:20</span>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">天涯社区兴衰史：BBS时代谢幕</h3>
+                    <p class="video-desc">从创立到巅峰再到黯然离场，天涯论坛走过的20年浮沉路。</p>
+                    <div class="video-meta">
+                        <span>👁 22.3万</span>
+                        <span>👍 18,932</span>
+                    </div>
+                    <div class="video-tags">
+                        <span class="tag-video">历史</span>
+                        <span class="tag">深度</span>
+                    </div>
+                </div>
+            </div>
+            <!-- 视频5 -->
+            <div class="video-card fade-in">
+                <div class="video-thumbnail" style="background: linear-gradient(135deg, #457B9D, #A8DADC);">
+                    <span class="thumb-tag">🔍 解析</span>
+                    <a href="#" class="play-btn">▶</a>
+                    <span class="video-duration">12:05</span>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">神贴里的中国当代社会</h3>
+                    <p class="video-desc">从情感纠纷到职场博弈，解析天涯神贴背后反映的社会心理。</p>
+                    <div class="video-meta">
+                        <span>👁 9.7万</span>
+                        <span>👍 7,113</span>
+                    </div>
+                    <div class="video-tags">
+                        <span class="tag-video">社会</span>
+                        <span class="tag">分析</span>
+                    </div>
+                </div>
+            </div>
+            <!-- 视频6 -->
+            <div class="video-card fade-in">
+                <div class="video-thumbnail" style="background: linear-gradient(135deg, #E76F51, #C96B34);">
+                    <span class="thumb-tag">💬 回帖</span>
+                    <a href="#" class="play-btn">▶</a>
+                    <span class="video-duration">08:55</span>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">那些年最火的天涯神回复</h3>
+                    <p class="video-desc">网友的智慧永远超乎想象！盘点天涯史上最具杀伤力的神回复。</p>
+                    <div class="video-meta">
+                        <span>👁 13.2万</span>
+                        <span>👍 9,876</span>
+                    </div>
+                    <div class="video-tags">
+                        <span class="tag-video">搞笑</span>
+                        <span class="tag">神回复</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ==================== 相关资讯模块 ==================== -->
+    <section id="section-news">
+        <div class="section-head">
+            <h2>相关资讯</h2>
+            <p class="subtitle">天涯神贴的最新动态与深度解读</p>
+            <div class="divider-short"></div>
+        </div>
+        <div class="news-grid" id="newsGrid">
+            <!-- 资讯卡片由JS动态渲染日期，内容静态 -->
+            <div class="news-card">
+                <div class="news-date" data-days="5"></div>
+                <h3 class="news-title">天涯社区20周年盘点：那些年追过的神贴</h3>
+                <p class="news-excerpt">从巅峰走向谢幕，天涯论坛承载了太多人的青春记忆。值此20周年之际，我们回顾那些曾经刷屏网络的经典神贴。</p>
+                <a href="#" class="news-link">查看详情 →</a>
+            </div>
+            <div class="news-card">
+                <div class="news-date" data-days="12"></div>
+                <h3 class="news-title">为什么天涯神贴至今依然让人欲罢不能？</h3>
+                <p class="news-excerpt">在短视频时代，天涯神贴这种长文叙事为何仍有如此强大的生命力？深度剖析其背后的内容价值。</p>
+                <a href="#" class="news-link">查看详情 →</a>
+            </div>
+            <div class="news-card">
+                <div class="news-date" data-days="18"></div>
+                <h3 class="news-title">网友票选天涯神贴TOP15排行榜出炉</h3>
+                <p class="news-excerpt">经过数万网友参与投票，天涯史上最具影响力的15篇神贴名单正式揭晓！快看看你见过几篇？</p>
+                <a href="#" class="news-link">查看详情 →</a>
+            </div>
+            <div class="news-card">
+                <div class="news-date" data-days="30"></div>
+                <h3 class="news-title">从天涯神贴看中文BBS文化的演变轨迹</h3>
+                <p class="news-excerpt">从早期的论坛BBS到如今的社交媒体，中文互联网的交流方式经历了怎样的变迁？天涯神贴是重要见证。</p>
+                <a href="#" class="news-link">查看详情 →</a>
+            </div>
+            <div class="news-card">
+                <div class="news-date" data-days="45"></div>
+                <h3 class="news-title">天涯神贴不是娱乐，更是珍贵民间史料</h3>
+                <p class="news-excerpt">社会学者指出，天涯神贴真实记录了当代中国民间的生活百态，具有重要的文化史料价值。</p>
+                <a href="#" class="news-link">查看详情 →</a>
+            </div>
+            <div class="news-card">
+                <div class="news-date" data-days="60"></div>
+                <h3 class="news-title">神贴合集新增"历史解密"专栏：还原真相</h3>
+                <p class="news-excerpt">为满足用户需求，天涯神贴合集新设历史解密专栏，收录各类历史悬疑深度好帖。</p>
+                <a href="#" class="news-link">查看详情 →</a>
+            </div>
+        </div>
+    </section>
+    <!-- ==================== 常见问题FAQ模块 ==================== -->
+    <section id="section-faq">
+        <div class="section-head">
+            <h2>常见问题</h2>
+            <p class="subtitle">关于www.91衣，你可能想知道这些</p>
+            <div class="divider-short"></div>
+        </div>
+        <div class="faq-list">
+            <!-- FAQ 1 -->
+            <div class="faq-card active">
+                <div class="faq-question">
+                    <i class="fas fa-compass"></i>
+                    <h3>www.91衣主要收录哪些内容？</h3>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <ul>
+                        <li>情感故事类：覆盖恋爱、婚姻、家庭、友情等各类真实经历叙述</li>
+                        <li>职场博弈类：包括职场斗争、创业经历、同事关系等硬核内容</li>
+                        <li>悬疑推理类：灵异事件、未解之谜、犯罪分析等高人气神贴</li>
+                        <li>历史解密类：涉及历史人物、事件考据、民间秘闻等深度内容</li>
+                        <li>社会纪实类：记录当年社会热点、底层生活、时代变迁的真实写照</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- FAQ 2 -->
+            <div class="faq-card">
+                <div class="faq-question">
+                    <i class="fas fa-history"></i>
+                    <h3>《我要回到1997年了》这则神贴为什么能火遍全网？</h3>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <ul>
+                        <li>以穿越回1997年为设定，唤起80、90后对那个年代的集体回忆</li>
+                        <li>帖子以树洞倾诉方式引发网友共鸣，大量网友跟帖互动参与"接龙"</li>
+                        <li>文字朴实却情感真挚，展现了普通人面对时代变迁的复杂心绪</li>
+                        <li>被各大媒体转载报道，成为天涯论坛最具代表性的穿越神贴之一</li>
+                        <li>后续衍生出多种改编作品（音频、视频、小说），影响深远</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- FAQ 3 -->
+            <div class="faq-card">
+                <div class="faq-question">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>天涯神贴《寒门再难出贵子》的核心观点是什么？</h3>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <ul>
+                        <li>出身寒门的年轻人通过个人奋斗改变命运的难度越来越大</li>
+                        <li>家庭背景、社会资源、人脉关系在个人发展中起到关键作用</li>
+                        <li>教育不公平和阶层固化是"寒门难出贵子"的根本原因</li>
+                        <li>作者以亲身观察的多个案例来论证观点，引发社会广泛讨论</li>
+                        <li>这篇神贴被视为当时社会阶层议题的重要民间文本</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- FAQ 4 -->
+            <div class="faq-card">
+                <div class="faq-question">
+                    <i class="fas fa-moon"></i>
+                    <h3>天涯经典灵异悬疑帖有哪些推荐？</h3>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <ul>
+                        <li>《蓝色隧道》——网友公认的天涯第一灵异神贴，讲述了一段匪夷所思的经历</li>
+                        <li>《我在朝鲜的逃亡经历》——真实与悬疑交织，阅读过程让人毛骨悚然</li>
+                        <li>《一个刑警的日记》——以一线刑警视角写下的真实案件改编故事</li>
+                        <li>《阴阳眼》——描述拥有阴阳眼者的日常生活，细腻真实</li>
+                        <li>《细思极恐的日常》——表面上普通的日常隐藏着细思极恐的真相</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- FAQ 5 -->
+            <div class="faq-card">
+                <div class="faq-question">
+                    <i class="fas fa-book-open"></i>
+                    <h3>如何正确阅读天涯神贴合集？</h3>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <ul>
+                        <li>建议先以"热度排序"浏览，从排名最高的经典神贴开始入门</li>
+                        <li>加入「怀旧情感」分区，体验天涯最富感染力的真实故事</li>
+                        <li>配合评论区"神回复"一起阅读，更能体会完整的天涯文化</li>
+                        <li>注意部分帖子存在年代背景差异，需结合当时社会语境理解</li>
+                        <li>使用"书签"功能收藏喜欢的神贴，方便后续反复品味</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- FAQ 6 -->
+            <div class="faq-card">
+                <div class="faq-question">
+                    <i class="fas fa-comments"></i>
+                    <h3>天涯神贴与今天的社交媒体内容有何不同？</h3>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <ul>
+                        <li>天涯神贴以长文深度叙事为主，内容密度远高于碎片化短内容</li>
+                        <li>匿名制让网友更敢说真话，内容具有很高的真实性和冲击力</li>
+                        <li>帖子+回复的互动模式形成了独特的社区文化与语言体系</li>
+                        <li>内容生命周期长，好帖子可以持续讨论数年，不追求即时热度</li>
+                        <li>天涯神贴更像"民间文学"，而社交内容更偏"即时信息流"</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ==================== 评论留言模块 ==================== -->
+    <section id="section-comment">
+        <div class="section-head">
+            <h2>用户留言</h2>
+            <p class="subtitle">说说你与天涯神贴的故事</p>
+            <div class="divider-short"></div>
+        </div>
+        <div class="comment-container">
+            <!-- 左：发布表单 -->
+            <div class="comment-form-wrap">
+                <div class="comment-form">
+                    <input type="text" placeholder="你的昵称" maxlength="20">
+                    <textarea rows="4" placeholder="写下你对本站剧集、功能的看法与建议..."></textarea>
+                    <button class="comment-submit">↑ 发布留言</button>
+                </div>
+            </div>
+            <!-- 右：评论列表 -->
+            <div class="comment-list" id="commentList">
+                <!-- 由JS动态生成 -->
+            </div>
+        </div>
+    </section>
+    <!-- ==================== 页脚 ==================== -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>www.91衣 —— 记录一代人的BBS记忆</p>
+            <p class="copyright">© 2026 天涯神贴合集. All Rights Reserved. | <a href="#" style="color:rgba(255,255,255,0.5)">免责声明</a> | 部分内容来自网络公开信息，仅供学习研究</p>
+        </div>
+    </footer>
+    <!-- ==================== 结构化数据 JSON-LD ==================== -->
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@graph": [{
+                "@type": "FAQPage",
+                "mainEntity": [{
+                    "@type": "Question",
+                    "name": "www.91衣主要收录哪些内容？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "情感故事类、职场博弈类、悬疑推理类、历史解密类、社会纪实类等五大类内容。"
+                    }
+                }, {
+                    "@type": "Question",
+                    "name": "《我要回到1997年了》这则神贴为什么能火遍全网？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "以穿越回1997年为设定，唤起集体回忆，文字朴实真挚，引发大量网友共鸣和互动。"
+                    }
+                }, {
+                    "@type": "Question",
+                    "name": "天涯神贴《寒门再难出贵子》的核心观点是什么？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "出身寒门者改变命运难度增大，家庭背景与社会资源起关键作用，教育不公平是根本原因。"
+                    }
+                }, {
+                    "@type": "Question",
+                    "name": "天涯经典灵异悬疑帖有哪些推荐？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "《蓝色隧道》《我在朝鲜的逃亡经历》《一个刑警的日记》《阴阳眼》等。"
+                    }
+                }, {
+                    "@type": "Question",
+                    "name": "如何正确阅读天涯神贴合集？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "建议以热度排序浏览，配合神回复一起阅读，注意年代背景，使用书签功能收藏。"
+                    }
+                }, {
+                    "@type": "Question",
+                    "name": "天涯神贴与今天的社交媒体内容有何不同？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "天涯神贴以长文深度叙事为主，匿名制内容更真实，内容生命周期长，更像民间文学。"
+                    }
+                }]
+            }, {
+                "@type": "VideoObject",
+                "name": "天涯神贴TOP10经典盘点",
+                "description": "一口气看完天涯最火的十篇神贴，重温那些刷屏网络的时代记忆。",
+                "thumbnailUrl": "https://example.com/thumb1.jpg",
+                "uploadDate": "2026-02-15",
+                "duration": "PT12M30S"
+            }, {
+                "@type": "VideoObject",
+                "name": "天涯社区兴衰史：BBS时代谢幕",
+                "description": "从创立到巅峰再到黯然离场，天涯论坛走过的20年浮沉路。",
+                "thumbnailUrl": "https://example.com/thumb4.jpg",
+                "uploadDate": "2026-02-20",
+                "duration": "PT15M20S"
+            }, {
+                "@type": "Article",
+                "headline": "天涯社区20周年盘点：那些年追过的神贴",
+                "description": "从巅峰走向谢幕，天涯论坛承载了太多人的青春记忆。",
+                "datePublished": "2026-03-10",
+                "author": {
+                    "@type": "Organization",
+                    "name": "天涯神贴合集编辑部"
+                }
+            }, {
+                "@type": "Article",
+                "headline": "为什么天涯神贴至今依然让人欲罢不能？",
+                "description": "在短视频时代，天涯神贴这种长文叙事为何仍有如此强大的生命力？",
+                "datePublished": "2026-03-03",
+                "author": {
+                    "@type": "Organization",
+                    "name": "天涯神贴合集编辑部"
+                }
+            }]
+        }
+    </script>
+    <!-- ==================== 自定义JS ==================== -->
+    <script>
+        // ===== 1. 粒子背景 =====
+        (function initParticles() {
+            const canvas = document.getElementById('banner-particle');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let w = canvas.width = canvas.offsetWidth;
+            let h = canvas.height = canvas.offsetHeight;
+            const particles = [];
+            const count = Math.min(60, Math.floor(w / 20));
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * w,
+                    y: Math.random() * h,
+                    r: Math.random() * 2 + 0.5,
+                    vx: (Math.random() - 0.5) * 0.4,
+                    vy: (Math.random() - 0.5) * 0.4,
+                    a: Math.random() * 0.5 + 0.2
+                });
+            }
+            function draw() {
+                ctx.clearRect(0, 0, w, h);
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.x < 0 || p.x > w) p.vx *= -1;
+                    if (p.y < 0 || p.y > h) p.vy *= -1;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(201,107,52,' + p.a + ')';
+                    ctx.fill();
+                });
+                requestAnimationFrame(draw);
+            }
+            draw();
+            window.addEventListener('resize', () => {
+                w = canvas.width = canvas.offsetWidth;
+                h = canvas.height = canvas.offsetHeight;
+            });
+        })();
+        // 核心优势背景粒子（轻量）
+        (function initAdvParticles() {
+            const layer = document.getElementById('advantage-particle');
+            if (!layer) return;
+            const canvas = document.createElement('canvas');
+            canvas.style.cssText = 'width:100%;height:100%;display:block;';
+            layer.appendChild(canvas);
+            const ctx = canvas.getContext('2d');
+            let w = canvas.width = layer.offsetWidth;
+            let h = canvas.height = layer.offsetHeight;
+            const particles = [];
+            for (let i = 0; i < 30; i++) {
+                particles.push({
+                    x: Math.random() * w,
+                    y: Math.random() * h,
+                    r: Math.random() * 2 + 0.5,
+                    vx: (Math.random() - 0.5) * 0.3,
+                    vy: (Math.random() - 0.5) * 0.3,
+                    a: Math.random() * 0.3 + 0.1
+                });
+            }
+            function draw() {
+                ctx.clearRect(0, 0, w, h);
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.x < 0 || p.x > w) p.vx *= -1;
+                    if (p.y < 0 || p.y > h) p.vy *= -1;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(201,107,52,' + p.a + ')';
+                    ctx.fill();
+                });
+                requestAnimationFrame(draw);
+            }
+            draw();
+            window.addEventListener('resize', () => {
+                w = canvas.width = layer.offsetWidth;
+                h = canvas.height = layer.offsetHeight;
+            });
+        })();
+        // ===== 2. 资讯日期动态生成 =====
+        (function initNewsDates() {
+            const dateEls = document.querySelectorAll('.news-date[data-days]');
+            const now = new Date(2026, 2, 20); // 2026-03-20作为基准
+            dateEls.forEach(el => {
+                const days = parseInt(el.getAttribute('data-days'));
+                const d = new Date(now);
+                d.setDate(d.getDate() - days);
+                const y = d.getFullYear();
+                const m = String(d.getMonth() + 1).padStart(2, '0');
+                const day = String(d.getDate()).padStart(2, '0');
+                el.textContent = y + '-' + m + '-' + day;
+            });
+        })();
+        // ===== 3. FAQ手风琴 =====
+        (function initFaq() {
+            const cards = document.querySelectorAll('.faq-card');
+            cards.forEach(card => {
+                const question = card.querySelector('.faq-question');
+                question.addEventListener('click', () => {
+                    const isActive = card.classList.contains('active');
+                    // 全部收起
+                    cards.forEach(c => c.classList.remove('active'));
+                    // 如果原先未激活，则展开当前
+                    if (!isActive) {
+                        card.classList.add('active');
+                    }
+                });
+            });
+        })();
+        // ===== 4. 滚动淡入动画 =====
+        (function initScrollFade() {
+            const els = document.querySelectorAll('.fade-in');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            els.forEach(el => observer.observe(el));
+        })();
+        // ===== 5. 动态生成50条评论 =====
+        (function initComments() {
+            const list = document.getElementById('commentList');
+            if (!list) return;
+            // 50个不重复昵称
+            const nicknames = [
+                '夜风轻拂', '橘子汽水', '山月不知心', '人间一两风', '北岛余音', '半盏流年', '落笔成殇',
+                '清风徐来', '挽舟', '旧巷里的猫', '南鸢', '星河入梦', '青衫故人', '煮酒燃灯',
+                '听风说雨', '故里有长安', '一缕晚风', '半夏微凉', '等风来', '拾光者', '深海旅人',
+                '木子李', '霜降', '素心向暖', '云深不知处', '小城故事', '浪里白条', '长安某',
+                '顾北', '南风知我意', '晚风吻尽', '半岛弥音', '青山见我', '渡口', '月上柳梢',
+                '闲敲棋子', '梦里花落', '山川皆无恙', '半盏清茶', '踏雪无痕', '一蓑烟雨', '陌上花开',
+                '清风揽月', '醉里挑灯', '未闻花名', '风起时', '夜色温柔', '柒月', '江河', '刺青'
+            ];
+            // 50条不重复评论正文
+            const bodies = [
+                '神贴合集太棒了！重温了当年天涯的经典，感慨万分。',
+                '求更新更多历史解密类的神贴！特别想看那些被删掉的名帖。',
+                '界面设计很有复古感，符合天涯的气质，阅读体验很舒服。',
+                '《我要回到1997年》看哭了，那是回不去的青春啊。',
+                '建议增加按年份浏览的功能，想看特定时期的神贴。',
+                '原来天涯有这么多宝藏帖子，之前都错过了！',
+                '这个合集让我想起了当年混天涯的日子，每天都要刷几个小时。',
+                '神贴里的故事真的比小说还精彩，就是太少了，求加更多！',
+                '手机端阅读体验很好，随时随地都能回味经典。',
+                '希望增加搜索功能，现在帖子太多不好找。',
+                '天涯神贴是真正的人间百态，比现在的短视频有深度多了。',
+                '看完这些神贴，感觉自己也经历了那些时代。',
+                '能把这么多天涯好帖收集起来，作者用心了！',
+                '有些帖子现在看依然不过时，经典就是经典。',
+                '我已经把整个合集推荐给身边所有朋友了！',
+                '突然觉得那个年代的互联网很纯粹，没有那么多营销。',
+                '神贴里的职场故事太真实了，简直就是我的现状。',
+                '建议把每个帖子的回复热评也收录进来，那才是精华。',
+                '当年追更《蓝色隧道》的时光历历在目，看到它被收录好感动。',
+                '希望后续能增加音频朗读功能，开车的时候也可以听。',
+                '天涯神贴合集是我2026年最大的发现！',
+                '相比现在的内容，那个时代的神贴更有温度。',
+                '可惜天涯已经没了，还好有这些合集留住记忆。',
+                '每一篇都是时代的缩影，值得反复阅读。',
+                '这个网站简直是中文互联网的时光机！',
+                '更多情感类神贴速速安排！最爱看真实故事。',
+                '页面加载超快，体验很好，好评！',
+                '希望内容能按地域或背景分类，比如北方故事、南方日常。',
+                '好多帖子都是含着泪看完的，天涯神贴的魅力所在。',
+                '给运营者点赞，整理这些资料一定花了大量精力。',
+                '神贴合集的内容质量比大多数平台都高，值得推荐。',
+                '如果能开放用户投稿收集就更棒了！',
+                '看完2026年的推荐榜单，我决定把经典全刷一遍。',
+                '希望增加深色模式，晚上阅读更护眼。',
+                '天涯神贴的评论区才是最精彩的，强烈建议收录。',
+                '有些帖子看了3遍，每次都有新感受。',
+                '我是00后，通过这些帖子了解了以前的互联网文化。',
+                '神贴合集让我知道原来中文互联网曾经这么精彩。',
+                '在短视频时代，真的怀念这种长篇阅读的沉浸感。',
+                '希望网站能一直办下去，这是宝贵的中文网络遗产。',
+                '建议增加随机神贴功能，每次点开都有惊喜。',
+                '已经看完了大部分，坐等更新！',
+                '这些帖子放在今天依然有极强的可读性，真神贴也。',
+                '看完《寒门再难出贵子》，内心久久不能平静。',
+                '天涯神贴合集做得太好了，我要把它推荐到自己的朋友圈。',
+                '有人和我一样因为神贴合集开始研究天涯历史了吗？',
+                '希望尽快推出APP版本，方便随时随地浏览。',
+                '最感人的是那些真情实感的记录，比虚构故事更动人。',
+                '这个页面本身的设计风格就很有天涯那味，喜欢！',
+                '期待看到更多冷门但质量极高的天涯神贴被发现。'
+            ];
+            // 标签池
+            const tags = ['热议', '理性', '热门', '观点', '精彩', '讨论', '催更', '好评'];
+            const tagIcons = { '热议': '🔥', '理性': '🎯', '热门': '⚡', '观点': '💡', '精彩': '✨', '讨论': '🗣️', '催更': '📢', '好评': '⭐' };
+            // 随机时间戳
+            function randomDate() {
+                const now = new Date(2026, 2, 20, 12, 0, 0);
+                const days = Math.floor(Math.random() * 30);
+                const hours = Math.floor(Math.random() * 24);
+                const mins = Math.floor(Math.random() * 60);
+                const d = new Date(now);
+                d.setDate(d.getDate() - days);
+                d.setHours(d.getHours() - hours, d.getMinutes() - mins);
+                return d;
+            }
+            // 生成评论数组
+            const items = [];
+            for (let i = 0; i < 50; i++) {
+                const d = randomDate();
+                const dateStr = d.getFullYear() + '-' +
+                    String(d.getMonth() + 1).padStart(2, '0') + '-' +
+                    String(d.getDate()).padStart(2, '0') + ' ' +
+                    String(d.getHours()).padStart(2, '0') + ':' +
+                    String(d.getMinutes()).padStart(2, '0');
+                const tag = tags[Math.floor(Math.random() * tags.length)];
+                const likes = Math.floor(Math.random() * 1000);
+                const replies = Math.floor(Math.random() * 50);
+                items.push({
+                    nick: nicknames[i],
+                    avatarChar: nicknames[i].charAt(0),
+                    date: dateStr,
+                    tag: tag,
+                    body: bodies[i],
+                    likes: likes,
+                    replies: replies,
+                    ts: d.getTime()
+                });
+            }
+            // 按时间降序
+            items.sort((a, b) => b.ts - a.ts);
+            // 渲染
+            let html = '';
+            items.forEach(item => {
+                html += `
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">${item.avatarChar}</div>
+                            <span class="comment-user">${item.nick}</span>
+                            <span class="comment-time">${item.date}</span>
+                        </div>
+                        <div class="comment-tag">${tagIcons[item.tag] || ''} ${item.tag}</div>
+                        <div class="comment-body">${item.body}</div>
+                        <div class="comment-actions">
+                            <button class="comment-action">💬 回复</button>
+                            <button class="comment-action">👍 ${item.likes}</button>
+                            <button class="comment-action">💬 ${item.replies}</button>
+                        </div>
+                    </div>
+                `;
+            });
+            html += `
+                <div class="comment-more-tip">
+                    <span>向下滑动查看更多留言</span>
+                    <i>⬇</i>
+                </div>
+            `;
+            list.innerHTML = html;
+        })();
+        // ===== 6. 导航栏滚动效果 =====
+        (function initNavbar() {
+            const nav = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    nav.style.boxShadow = '0 4px 24px rgba(0,0,0,0.2)';
+                } else {
+                    nav.style.boxShadow = 'none';
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
